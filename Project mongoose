@@ -1,0 +1,10 @@
+const ProjectSchema = new mongoose.Schema({
+  title: { type: String, required: true },
+  description: String,
+  subject: { type: mongoose.Schema.Types.ObjectId, ref: 'Subject' },
+  createdBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+  maxTeamSize: { type: Number, default: 1 },
+  uniqueFlag: { type: Boolean, default: true },
+  status: { type: String, default: 'available' },
+  createdAt: { type: Date, default: Date.now }
+});
